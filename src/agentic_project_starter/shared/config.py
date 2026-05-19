@@ -18,7 +18,7 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    app_name: str = "agentic-project-starter"
+    app_name: str = "zurich-tax-desk"
     app_environment: EnvironmentName = "local"
     app_host: str = "0.0.0.0"
     app_port: int = 8000

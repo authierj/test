@@ -1,11 +1,19 @@
 :root {
   color-scheme: light;
   font-family: "IBM Plex Sans", "Avenir Next", "Segoe UI", sans-serif;
+  --ink-strong: #172033;
+  --ink-muted: #516078;
+  --border-soft: rgba(23, 32, 51, 0.1);
+  --panel: rgba(255, 252, 247, 0.86);
+  --panel-strong: rgba(255, 255, 255, 0.94);
+  --accent: #0f766e;
+  --accent-warm: #d97706;
+  --shadow: 0 28px 70px rgba(15, 23, 42, 0.14);
   background:
-    radial-gradient(circle at top left, rgba(187, 247, 208, 0.8), transparent 34%),
-    radial-gradient(circle at bottom right, rgba(254, 240, 138, 0.55), transparent 28%),
-    linear-gradient(135deg, #f5f5f4 0%, #fafaf9 45%, #ecfccb 100%);
-  color: #1c1917;
+    radial-gradient(circle at 15% 20%, rgba(249, 115, 22, 0.18), transparent 24%),
+    radial-gradient(circle at 85% 10%, rgba(13, 148, 136, 0.2), transparent 26%),
+    linear-gradient(135deg, #f4efe5 0%, #f8fafc 48%, #edf6f1 100%);
+  color: var(--ink-strong);
 }
 
 * {
@@ -24,25 +32,26 @@ body {
 .app-shell {
   display: grid;
   grid-template-columns: minmax(280px, 420px) minmax(0, 1fr);
-  gap: 1.5rem;
+  gap: 1.25rem;
   min-height: 100vh;
-  padding: 1.5rem;
+  padding: 1.4rem;
 }
 
-.hero-panel,
-.chat-frame {
-  border: 1px solid rgba(28, 25, 23, 0.08);
+.briefing-panel,
+.chat-frame,
+.chat-panel-header {
+  border: 1px solid var(--border-soft);
   border-radius: 28px;
-  background: rgba(255, 255, 255, 0.82);
+  background: var(--panel);
   backdrop-filter: blur(20px);
-  box-shadow: 0 24px 60px rgba(41, 37, 36, 0.08);
+  box-shadow: var(--shadow);
 }
 
-.hero-panel {
+.briefing-panel {
   padding: 2rem;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  gap: 1.2rem;
 }
 
 .eyebrow {
@@ -51,58 +60,98 @@ body {
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #15803d;
+  color: var(--accent);
 }
 
-.hero-panel h1 {
+.briefing-panel h1 {
   margin: 0;
-  font-size: clamp(2.3rem, 5vw, 3.6rem);
-  line-height: 0.94;
-  letter-spacing: -0.05em;
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
+  line-height: 0.92;
+  letter-spacing: -0.06em;
 }
 
 .lede {
   margin: 1rem 0 0;
-  max-width: 28rem;
-  color: #57534e;
-  font-size: 1rem;
+  color: var(--ink-muted);
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.signal-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.signal-strip span {
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--ink-strong);
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(15, 118, 110, 0.12);
+}
+
+.compliance-note,
+.disclaimer-card,
+.topic-grid article {
+  border-radius: 22px;
+  border: 1px solid var(--border-soft);
+  background: linear-gradient(180deg, var(--panel-strong), rgba(248, 250, 252, 0.88));
+  padding: 1.15rem 1.2rem;
+}
+
+.note-kicker,
+.chat-label {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-warm);
+}
+
+.compliance-note p:last-child,
+.disclaimer-card p:last-child,
+.topic-grid p {
+  margin: 0.5rem 0 0;
+  color: var(--ink-muted);
   line-height: 1.6;
 }
 
-.fact-grid {
+.topic-grid {
   display: grid;
-  gap: 0.9rem;
-  margin: 2rem 0 0;
+  gap: 0.85rem;
 }
 
-.fact-grid div {
-  padding: 1rem 1.1rem;
-  border-radius: 18px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(248, 250, 252, 0.8));
-  border: 1px solid rgba(28, 25, 23, 0.06);
-}
-
-.fact-grid dt {
-  margin: 0 0 0.35rem;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #78716c;
-}
-
-.fact-grid dd {
+.topic-grid h2 {
   margin: 0;
-  font-size: 1rem;
-  color: #1c1917;
+  font-size: 1.05rem;
+  color: var(--ink-strong);
 }
 
 .chat-panel {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.chat-panel-header {
+  padding: 1rem 1.2rem;
+}
+
+.chat-caption {
+  margin: 0.45rem 0 0;
+  color: var(--ink-muted);
+  line-height: 1.5;
 }
 
 .chat-frame {
-  height: calc(100vh - 3rem);
+  height: calc(100vh - 8.2rem);
   padding: 0.8rem;
 }
 
@@ -120,7 +169,7 @@ body {
     padding: 1rem;
   }
 
-  .hero-panel {
+  .briefing-panel {
     padding: 1.5rem;
   }
 
