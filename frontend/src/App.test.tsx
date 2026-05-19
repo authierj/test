@@ -25,6 +25,7 @@ describe("App", () => {
     render(<App />);
 
     expect(screen.getByTestId("chatkit")).toBeTruthy();
+    expect(screen.getByText("Zurich Tax Desk")).toBeTruthy();
   });
 
   it("uses the same-origin ChatKit endpoint by default", () => {
@@ -34,6 +35,26 @@ describe("App", () => {
       expect.objectContaining({
         api: expect.objectContaining({
           url: "/chatkit",
+        }),
+      }),
+    );
+  });
+
+  it("configures the Zurich tax guidance prompts and placeholder", () => {
+    render(<App />);
+
+    expect(chatKitMock.useChatKit).toHaveBeenCalledWith(
+      expect.objectContaining({
+        composer: expect.objectContaining({
+          placeholder:
+            "Ask about Zurich tax returns, deductions, residency, or withholding tax…",
+        }),
+        startScreen: expect.objectContaining({
+          greeting: "Zurich tax guidance for real-world filing prep",
+          prompts: expect.arrayContaining([
+            expect.objectContaining({ label: "First tax return" }),
+            expect.objectContaining({ label: "Employee deductions" }),
+          ]),
         }),
       }),
     );

@@ -7,7 +7,7 @@ The application reads settings from `.env` and optional overrides from
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `APP_NAME` | `agentic-project-starter` | Service name used in API metadata and logs |
+| `APP_NAME` | `zurich-tax-desk` | Service name used in API metadata and logs |
 | `APP_ENVIRONMENT` | `local` | Runtime profile such as `local`, `docker`, or `ci` |
 | `APP_HOST` | `0.0.0.0` | Bind host for local and container execution |
 | `APP_PORT` | `8000` | Bind port for local and container execution |
@@ -18,16 +18,16 @@ The application reads settings from `.env` and optional overrides from
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `OPENAI_API_KEY` | empty | API key required for live OpenAI calls |
-| `OPENAI_MODEL` | `gpt-5` | Default model name used by starter agent definitions |
+| `OPENAI_MODEL` | `gpt-5` | Default model name used by the Zurich tax chat assistant |
 | `OPENAI_DEFAULT_AGENT` | `coordinator` | Default agent name for project-specific wrappers |
 | `OPENAI_ENABLE_TRACING` | `true` | Enables OpenAI Agents SDK tracing when `OPENAI_API_KEY` is configured |
-| `CHATKIT_DOMAIN_KEY` | `local-dev` | Domain key passed to the optional self-hosted ChatKit frontend |
+| `CHATKIT_DOMAIN_KEY` | `local-dev` | Domain key passed to the self-hosted ChatKit frontend |
 
 ## Data and observability
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `STORAGE_URI` | `file://./var/data` | Starter storage location for local or containerized work |
+| `STORAGE_URI` | `file://./var/data` | Storage location for chat history and other local app data |
 | `ETL_DEFAULT_DATASET` | `demo-dataset` | Default dataset identifier for CLI ETL commands |
 | `OTEL_EXPORTER_OTLP_ENDPOINT` | empty | Optional OTLP endpoint for telemetry export |
 
@@ -37,5 +37,5 @@ The application reads settings from `.env` and optional overrides from
 - `.env`: local developer secrets and overrides
 - `.env.local`: optional higher-priority local overrides
 - `.env.docker.example`: example container-oriented overrides
-- `frontend/.env.example`: optional frontend overrides for the ChatKit accelerator
+- `frontend/.env.example`: optional frontend overrides for the ChatKit UI
 - `frontend/.env.local`: local frontend overrides such as `VITE_API_BASE_URL` when the backend is not on `127.0.0.1:8000`

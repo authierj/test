@@ -1,12 +1,13 @@
 # Architecture Overview
 
-This repository is intentionally a scaffold rather than a product. It gives new
-projects a clear starting point for:
+This repository now configures the starter into a chat-first Zurich tax guidance
+app while preserving the starter’s package boundaries.
 
-- a Python web runtime
-- OpenAI Agents SDK-based orchestration
-- ETL pipelines
-- an optional ChatKit-based frontend accelerator
+The current product focus is:
+
+- Zurich personal tax guidance for educational use
+- a ChatKit-based finance chat frontend
+- OpenAI Agents SDK orchestration for the assistant persona
 - local and Docker execution
 
 ## Source layout
@@ -22,11 +23,11 @@ projects a clear starting point for:
 - `src/agentic_project_starter/agentic`
   - starter agent registry, request/response models, and OpenAI Agents SDK stubs
 - `src/agentic_project_starter/chat`
-  - generic chat service seam, file-backed starter chat storage, and the optional ChatKit adapter
+  - Zurich tax assistant profile, chat service seam, file-backed chat storage, and the ChatKit adapter
 - `src/agentic_project_starter/etl`
   - ETL job registry and starter execution contracts
 - `frontend`
-  - optional Vite + React ChatKit accelerator that can be removed or replaced in downstream repos
+  - Vite + React ChatKit UI shell for the finance chat experience
 
 ## Runtime model
 
@@ -35,16 +36,21 @@ projects a clear starting point for:
 - FastAPI exposes a minimal service surface:
   - `/healthz`
   - `/v1/runtime/summary`
-  - `/chatkit` for the optional self-hosted chat accelerator
+  - `/chatkit` for the self-hosted chat accelerator
 
-The runtime intentionally exposes starter metadata rather than business logic.
+The runtime summary includes assistant metadata and guardrails so tests and
+operators can inspect the active product profile.
+
+## Assistant behavior
+
+- The chat coordinator loads product context through a tool before each turn.
+- The responder focuses on Zurich tax preparation topics and asks clarifying questions when facts are missing.
+- The assistant is instructed to avoid pretending certainty on rates, deadlines, or filing positions.
+- High-stakes or ambiguous situations are escalated to official Zurich sources or a qualified Swiss tax professional.
 
 ## Extension path
 
-When turning this starter into a real project:
-
-1. Replace placeholder agent registry entries with task-specific agents and tools.
-2. Replace ETL stub stages with real extract/transform/load implementations.
-3. Replace the file-backed chat storage and ChatKit adapter if your real project needs different UX or persistence.
-4. Add domain routers and services under `api/` and `runtime/`.
-5. Add project-specific deployment automation only when the project needs it.
+1. Add Zurich-specific retrieval or official-source lookup before expanding legal specificity.
+2. Replace file-backed chat storage if the app needs multi-user persistence.
+3. Add domain routers and services if the product grows beyond chat.
+4. Replace ETL stubs only when the app needs ingestion or analytics pipelines.

@@ -7,7 +7,7 @@ cp .env.example .env
 make setup
 ```
 
-Add your `OPENAI_API_KEY` to `.env` if you plan to enable live agent runs.
+Add your `OPENAI_API_KEY` to `.env` if you plan to enable live Zurich tax chat responses.
 
 ## 2. Run locally
 
@@ -17,11 +17,17 @@ make serve
 make frontend
 ```
 
-The backend stays available on `http://127.0.0.1:8000`. The optional ChatKit
-frontend runs on `http://127.0.0.1:5173` and talks to the starter’s self-hosted
-`/chatkit` endpoint through the Vite dev proxy. Add `OPENAI_API_KEY` to `.env`
-before sending live chat messages. The frontend template already includes the
-required ChatKit web component loader in `frontend/index.html`.
+The backend stays available on `http://127.0.0.1:8000`. The chat-first frontend
+runs on `http://127.0.0.1:5173` and talks to the self-hosted `/chatkit`
+endpoint through the Vite dev proxy. Add `OPENAI_API_KEY` to `.env` before
+sending live chat messages. The frontend template already includes the required
+ChatKit web component loader in `frontend/index.html`.
+
+Suggested first prompts:
+
+- "I moved to Zurich this year. What documents should I gather for my first tax return?"
+- "I am a salaried employee in Zurich. Which deductions should I review before filing?"
+- "I pay withholding tax in Zurich. What facts matter before I decide whether to seek professional advice?"
 
 ## 3. Run placeholder workflows
 

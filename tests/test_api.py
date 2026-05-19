@@ -29,6 +29,8 @@ def test_runtime_summary() -> None:
     assert payload["chat_storage_backend"] == "file"
     assert payload["openai_api_key_configured"] is False
     assert payload["openai_tracing_enabled"] is True
+    assert payload["assistant_profile"]["assistant_name"] == "Zurich Tax Desk"
+    assert payload["assistant_profile"]["region"] == "Zurich, Switzerland"
 
 
 def test_chatkit_requires_openai_api_key() -> None:

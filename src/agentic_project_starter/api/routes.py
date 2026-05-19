@@ -1,7 +1,8 @@
-"""API routes exposing starter metadata and placeholder runtime state."""
+"""API routes exposing runtime and assistant metadata."""
 
 from fastapi import APIRouter, Request
 
+from agentic_project_starter.chat.tax_profile import tax_assistant_profile_payload
 from agentic_project_starter.runtime.models import RuntimeContext
 
 router = APIRouter(tags=["runtime"])
@@ -15,7 +16,7 @@ def get_context(request: Request) -> RuntimeContext:
 
 @router.get("/runtime/summary")
 def runtime_summary(request: Request) -> dict[str, object]:
-    """Return starter metadata for smoke tests and local introspection."""
+    """Return runtime and assistant metadata for smoke tests and introspection."""
 
     context = get_context(request)
     return {
@@ -32,4 +33,5 @@ def runtime_summary(request: Request) -> dict[str, object]:
             str(context.chat_store.root_dir) if context.chat_store is not None else None
         ),
         "chat_domain_key": context.settings.chatkit_domain_key,
+        "assistant_profile": tax_assistant_profile_payload(),
     }
